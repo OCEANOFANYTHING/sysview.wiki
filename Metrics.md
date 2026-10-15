@@ -20,12 +20,26 @@ The endpoint decodes the cached snapshot into a minimal typed view — only the 
 
 While the server is sleeping (no viewers) `/metrics` answers `503` "warming up" and wakes the sampler, exactly like a new dashboard connection. A Prometheus scrape interval therefore keeps a machine being scraped sampling.
 
+## The rolling window as JSON
+
+`GET /api/history` returns just the shared history window (the same series the dashboard draws) plus the spacing needed to align it, so a script does not have to pull and parse the whole snapshot:
+
+```json
+{ "interval_secs": 1.0, "window": 240,
+  "history": { "cpu": [...], "mem": [...], "swap": [...], "rx": [...], "tx": [...],
+               "cores": [[...]], "disks": { "/": [...] } } }
+```
+
+It is a `503` "warming up" until the first sample, like `/metrics`.
+
+With `serve --history-file <file>` the same five scalar series are appended to that file, one compact JSON line per sample, and its tail is replayed on start — so a restart continues the charts instead of blanking them, and an outside tool can read the series without talking to the HTTP API.
+
 ## Health check
 
 For uptime monitors, `GET /health` returns a small JSON body:
 
 ```json
-{ "ok": true, "status": "ok", "version": "0.2.3", "uptime_secs": 12345, "sampling": true }
+{ "ok": true, "status": "ok", "version": "0.3.0", "uptime_secs": 12345, "sampling": true }
 ```
 
 The CLI equivalent for cron/CI is `sysview check --cpu 90 --mem 90 …`, which exits non-zero on a breach.

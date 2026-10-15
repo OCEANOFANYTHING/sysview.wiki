@@ -12,4 +12,4 @@
 
 ---
 
-[v0.2.3 release](https://github.com/OCEANOFANYTHING/sysview/releases) · [Website](https://oceanofanything.github.io/sysview/) · [GitHub](https://github.com/OCEANOFANYTHING/sysview)
+[Latest release](https://github.com/OCEANOFANYTHING/sysview/releases) · [Website](https://oceanofanything.github.io/sysview/) · [GitHub](https://github.com/OCEANOFANYTHING/sysview)

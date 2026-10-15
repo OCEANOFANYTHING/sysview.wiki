@@ -32,6 +32,28 @@ The service's writable state (`SYSVIEW_STATE=/var/lib/sysview`, via systemd `Sta
 | `TOKEN` | auto | Access token; persists across reinstalls |
 | `KIOSK` | `0` | `1` = start every session in kiosk mode |
 
+## Service installer (any platform)
+
+The install script above is the Debian-specific, most-tuned path. When you would
+rather not manage a unit by hand, `sysview service` writes one for the supervisor
+the host already has — systemd, launchd, or the Windows Task Scheduler:
+
+```bash
+sysview service install --print          # show the unit and the commands, change nothing
+sudo sysview service install --system    # machine-wide (systemd system unit / LaunchDaemon / SYSTEM task)
+sysview service install                  # current user (systemd --user / LaunchAgent / ONLOGON task)
+sysview service status
+sysview service uninstall
+```
+
+The generated unit uses the same systemd hardening directives as
+`scripts/setup-debian.sh`, gives the service its own token, and keeps that token
+out of the process table where the platform allows it (`0600` environment file on
+Linux, `0600` plist on macOS). On Windows the token has to travel as a
+`--token` argument in the task definition, so a task created with `--system` is
+readable by Administrators only — that is a Task Scheduler property, not a choice
+this tool makes.
+
 ## SSH tunnel instead of an open port
 
 ```bash

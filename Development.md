@@ -59,7 +59,7 @@ Push a tag and the [release workflow](https://github.com/OCEANOFANYTHING/sysview
 
 ```bash
 # bump Cargo.toml + CHANGELOG.md, commit, then:
-git tag v0.2.3 && git push origin v0.2.3
+git tag v0.3.0 && git push origin v0.3.0
 ```
 
 The workflow can also be run manually (`workflow_dispatch`), which builds the artifacts without publishing a release.
