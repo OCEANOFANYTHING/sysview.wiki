@@ -39,7 +39,7 @@ With `serve --history-file <file>` the same five scalar series are appended to t
 For uptime monitors, `GET /health` returns a small JSON body:
 
 ```json
-{ "ok": true, "status": "ok", "version": "0.3.0", "uptime_secs": 12345, "sampling": true }
+{ "ok": true, "status": "ok", "version": "0.3.1", "uptime_secs": 12345, "sampling": true }
 ```
 
 The CLI equivalent for cron/CI is `sysview check --cpu 90 --mem 90 …`, which exits non-zero on a breach.
