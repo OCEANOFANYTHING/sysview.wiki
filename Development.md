@@ -11,7 +11,7 @@ src/
   serve.rs      HTTP server, routes, auth/scopes/throttle, alerts, TLS, CORS
   keys.rs       access keys, scopes, expiry
   update.rs     rustls HTTPS client (self-update + webhook POSTs)
-  iface.rs      interface -> IPv4 resolution
+  iface.rs      interface listing: -> IPv4 resolution, [lan?]/[wifi?] name guess
 web/
   dashboard.html  embedded dashboard (include_str!, ES5)
   fleet.html      multi-host page

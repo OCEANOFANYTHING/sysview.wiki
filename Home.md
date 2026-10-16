@@ -37,4 +37,4 @@ chmod +x sysview-linux-x86_64-musl
 - [Troubleshooting](Troubleshooting) — common questions and fixes
 - [Development](Development) — quality gate, layout, contributing
 
-Current version: **v0.3.1**.
+Current version: **v0.4.0**.
