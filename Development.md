@@ -30,7 +30,7 @@ bash scripts/check-gate.sh
 # ...or run the steps directly:
 cargo fmt -- --check              # rustfmt gate
 cargo test                        # unit + integration tests
-cargo clippy -- -D warnings       # zero-warning lint gate
+  cargo clippy -- -D warnings       # zero-warning lint gate (fmt + clippy + test run on every push/PR; see .github/workflows/ci.yml)
 cargo check  --target x86_64-unknown-linux-gnu   # compile-check the Linux branch on any host
 cargo clippy --target x86_64-unknown-linux-gnu -- -D warnings
 cargo build --release             # production binary (single file)
